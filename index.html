@@ -49,19 +49,20 @@ section{padding:3.5rem 0;border-top:1px solid var(--trait)}
 .outils{color:var(--doux);font-size:1rem}
 .plan{background:#fff;border:1px solid var(--trait);padding:.75rem;margin-top:1rem;overflow-x:auto}
 .plan img{display:block;width:100%;min-width:34rem;height:auto}
+.applis{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem 2rem}.applis>*{min-width:0}.applis img{display:block;width:100%;height:auto;border:1px solid var(--trait);margin-bottom:.9rem}
 .deux{display:grid;grid-template-columns:1fr 1fr;gap:2rem 3rem}
 ul{margin:.5rem 0;padding-left:1.1rem}li{margin:.35rem 0}
 footer{padding:2.5rem 0 3.5rem;border-top:1px solid var(--trait);color:var(--doux)}
 .deux ul+h3{margin-top:1.75rem}
 @media(max-width:30rem){.reglages{grid-template-columns:1fr}}
-@media(max-width:52rem){.accueil,.projet,.deux{grid-template-columns:1fr}.accueil{padding-top:1rem}}
+@media(max-width:52rem){.accueil,.projet,.deux,.applis{grid-template-columns:1fr}.accueil{padding-top:1rem}}
 </style>
 </head>
 <body>
 <div class="cadre">
 <nav aria-label="Navigation">
   <a href="#haut">Mohammed Souilah</a>
-  <a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#ressources">Ressources</a>
+  <a href="#applications">Applications</a><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#ressources">Ressources</a>
   <a href="https://github.com/souilah-MOHA">GitHub</a>
 </nav>
 
@@ -91,6 +92,32 @@ footer{padding:2.5rem 0 3.5rem;border-top:1px solid var(--trait);color:var(--dou
   </div>
 </div>
 
+<section id="applications">
+  <h2>Applications à essayer</h2>
+  <div class="applis">
+    <article>
+      <a href="sysml-studio/" tabindex="-1" aria-hidden="true"><img src="sysml-studio.png" width="960" height="600" loading="lazy" alt=""></a>
+      <h3><a href="sysml-studio/">SysML Studio</a></h3>
+      <p>Décris ton système avec tes mots. Une IA prépare le texte et les quatre diagrammes SysML se dessinent. <a href="https://github.com/souilah-MOHA/sysml-studio">Voir le code</a></p>
+    </article>
+    <article>
+      <a href="app-facile/" tabindex="-1" aria-hidden="true"><img src="app-facile.png" width="960" height="600" loading="lazy" alt=""></a>
+      <h3><a href="app-facile/">App Facile</a></h3>
+      <p>Crée une petite application avec des phrases « Quand… alors… », puis télécharge-la. <a href="https://github.com/souilah-MOHA/app-facile">Voir le code</a></p>
+    </article>
+    <article>
+      <a href="bouclier-numerique/" tabindex="-1" aria-hidden="true"><img src="bouclier-numerique.png" width="960" height="600" loading="lazy" alt=""></a>
+      <h3><a href="bouclier-numerique/">Bouclier numérique</a></h3>
+      <p>Vérifie un lien, un mot de passe ou un fichier. Rien ne quitte ton navigateur. <a href="https://github.com/souilah-MOHA/bouclier-numerique">Voir le code</a></p>
+    </article>
+    <article>
+      <a href="simulateur-arrosage/" tabindex="-1" aria-hidden="true"><img src="simulateur-arrosage.png" width="960" height="600" loading="lazy" alt=""></a>
+      <h3><a href="simulateur-arrosage/">Simulateur d'arrosage</a></h3>
+      <p>Compare un capteur d'humidité et une minuterie, puis copie le code Arduino. <a href="https://github.com/souilah-MOHA/simulateur-arrosage">Voir le code</a></p>
+    </article>
+  </div>
+</section>
+
 <section id="projets">
   <h2>Projets</h2>
   <article class="projet">
@@ -113,6 +140,12 @@ footer{padding:2.5rem 0 3.5rem;border-top:1px solid var(--trait);color:var(--dou
     <div>
       <p>Trois programmes pour gagner du temps : ranger un dossier (avec retour en arrière), trouver les fichiers en double et créer un planning de révision pour son agenda.</p>
       <p class="outils">Python, sans bibliothèque externe, tests automatiques</p>
+    </div>
+  </article>
+  <article class="projet">
+    <h3><a href="https://github.com/souilah-MOHA/skill-atelier">Atelier complet, une skill pour Claude</a></h3>
+    <div>
+      <p>Une seule méthode pour guider l'IA dans le design, le montage vidéo, la programmation, la recherche et la sécurité.</p>
     </div>
   </article>
   <article class="projet">
@@ -158,7 +191,13 @@ footer{padding:2.5rem 0 3.5rem;border-top:1px solid var(--trait);color:var(--dou
 
 <section id="ressources">
   <h2>Ressources gratuites</h2>
-  <p>Une sélection pour apprendre l'automatique, Arduino et Python sans payer. <a href="https://github.com/souilah-MOHA/souilah-MOHA/blob/main/RESSOURCES.md">Voir la liste complète</a>.</p>
+  <p>Trois listes pour apprendre et créer sans payer :</p>
+  <ul>
+    <li><a href="https://github.com/souilah-MOHA/souilah-MOHA/blob/main/IA.md">IA : outils et nouveautés</a></li>
+    <li><a href="https://github.com/souilah-MOHA/souilah-MOHA/blob/main/OUTILS-LIBRES.md">Outils libres pour remplacer les logiciels payants</a></li>
+    <li><a href="https://github.com/souilah-MOHA/souilah-MOHA/blob/main/RESSOURCES.md">Cours et simulateurs</a></li>
+  </ul>
+  <p>Pour commencer :</p>
   <ul>
     <li><a href="https://wokwi.com/">Wokwi</a> : simuler un montage Arduino dans le navigateur</li>
     <li><a href="https://matlabacademy.mathworks.com/details/control-design-onramp-with-simulink/controls">Control Design Onramp</a> : régler un correcteur PID avec Simulink</li>
