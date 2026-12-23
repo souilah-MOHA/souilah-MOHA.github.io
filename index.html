@@ -3,268 +3,296 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mohammed Souilah | Automatique, Arduino et Python</title>
-<meta name="description" content="Portfolio de Mohammed Souilah, étudiant en CPGE TSI à Oujda : automatique, Arduino, Python et CAO.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600&display=swap">
+<title>Mohammed Souilah : automatique, Arduino et Python</title>
+<meta name="description" content="Portfolio de Mohammed Souilah, étudiant en CPGE TSI au Maroc, en recherche d'alternance. Cinq applications à essayer et douze projets.">
+<meta property="og:title" content="Mohammed Souilah : automatique, Arduino et Python">
+<meta property="og:description" content="Cinq applications à essayer et douze projets, avec leur code.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://souilah-moha.github.io/">
+<meta property="og:image" content="https://souilah-moha.github.io/partage.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a2a2d">
+<link rel="canonical" href="https://souilah-moha.github.io/"><link rel="icon" href="icone.svg"><link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Mohammed Souilah", "url": "https://souilah-moha.github.io/", "sameAs": ["https://github.com/souilah-MOHA"], "knowsAbout": ["Automatique", "Arduino", "Python", "SysML", "CAO"]}</script>
 <style>
-:root{--fond:#f3f6f5;--carte:#fff;--encre:#12263a;--doux:#4d6072;--trait:#c3cfd3;--p:#5d7285;--pi:#c2410c;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--fond:#0e1a26;--carte:#152535;--encre:#e8eef1;--doux:#a5b5c1;--trait:#31465a;--p:#93a8b8;--pi:#ff8a4c;color-scheme:dark}}
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--ecran:#0a2a2d;--ecran2:#103a3e;--grille:#24555a;--ch1:#ffcf33;--ch2:#7fd6d6;--clair:#e9f3f1;--clair2:#b3cbc9;--fond:#fff;--creux:#eef4f2;--encre:#0d3336;--doux:#46666a;--trait:#c8d6d3;--lien:#0b6b6b;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--fond:#0d3033;--creux:#133f43;--encre:#e9f3f1;--doux:#b3cbc9;--trait:#2f5c60;--lien:#ffcf33;color-scheme:dark}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--fond);color:var(--encre);font:1.0625rem/1.6 Archivo,"Segoe UI",sans-serif}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}ul{list-style:none}
+h1,h2,h3{font-weight:700;line-height:1.1;text-wrap:balance}
+h1,h2{font-stretch:118%;letter-spacing:-.02em}
+h1{font-size:clamp(2.1rem,4.5vw,3.9rem)}h2{font-size:clamp(1.7rem,3vw,2.4rem)}h3{font-size:1.2rem;font-stretch:106%}
+a{color:inherit;text-decoration-color:var(--lien);text-decoration-thickness:2px;text-underline-offset:.22em}a:hover{color:var(--lien)}
+:focus-visible{outline:3px solid var(--lien);outline-offset:3px;border-radius:2px}
+.saut{position:absolute;left:-99rem}.saut:focus{left:1rem;top:1rem;background:var(--ch1);color:#0a2a2d;padding:.6rem 1rem;z-index:9}
+.l{width:min(74rem,100% - 2.5rem);margin-inline:auto}
+header{position:sticky;top:0;z-index:5;background:var(--ecran);color:var(--clair);--lien:var(--ch1)}
+header .l{display:flex;align-items:center;gap:1.6rem;min-height:3.75rem}
+header a{text-decoration:none;font-weight:500}header a:first-child{margin-right:auto;font-weight:700;font-stretch:112%}
+button{font:inherit;cursor:pointer}
+#lang{background:none;border:1px solid var(--grille);color:inherit;border-radius:4px;padding:.3rem .7rem;min-height:2.4rem}#lang:hover{border-color:var(--ch1)}
+.scope{background:var(--ecran);color:var(--clair);--lien:var(--ch1)}
+.scope .l{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:3.5rem;padding:3.5rem 0 4.5rem;align-items:center}
+.scope p{color:var(--clair2);margin-top:1.2rem;font-size:1.15rem;max-width:36ch}.scope strong{color:var(--clair)}
+.act{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.9rem}
+.b{display:inline-block;border:1px solid var(--grille);border-radius:4px;padding:.7rem 1.15rem;font-weight:600;text-decoration:none;background:none;color:inherit}.b:hover{border-color:var(--ch1);color:inherit}
+.b.plein{background:var(--ch1);border-color:var(--ch1);color:#0a2a2d}.b.plein:hover{background:#ffdd6b}
+.b:active{transform:translateY(1px)}
+svg{display:block;width:100%;height:auto}svg text{font:500 14px Archivo,sans-serif;fill:var(--clair2)}
+.cmd{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.8rem;margin-top:1rem}
+label{font-weight:600;display:block}output{font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:1.9rem;margin:0;accent-color:var(--ch1)}
+.cmd .act{margin:0;grid-column:1/-1}.cmd .b{padding:.5rem .9rem}.b[aria-pressed=true]{background:var(--ecran2);border-color:var(--ch1)}
+.scope #avis{font-size:1rem;max-width:none;margin-top:.9rem;min-height:3.2em}
+section{padding:5rem 0}
+section>.l>h2{margin-bottom:2rem}
+.une{display:grid;grid-template-columns:7fr 5fr;gap:3rem;align-items:center}.une>*,.quatre>*{min-width:0}
+.vue{display:block;background:var(--creux);border:1px solid var(--trait);border-radius:6px;overflow:hidden}.vue:hover{border-color:var(--lien)}
+.vue img{display:block;width:100%;height:auto}
+.une h3{font-size:1.9rem;font-stretch:115%}.une ol{margin:1.2rem 0 1.6rem;padding-left:1.3rem}.une li{margin:.45rem 0;padding-left:.3rem}.une li::marker{font-weight:700;color:var(--lien)}
+.une .b,.fin .b{border-color:var(--trait)}.une .b.plein,.fin .b.plein{background:#0b6b6b;border-color:#0b6b6b;color:#fff}
+.quatre{display:grid;grid-template-columns:1fr 1fr;gap:3rem 2.5rem;margin-top:4rem}
+.quatre h3{margin-top:1rem}.quatre p{color:var(--doux);margin:.35rem 0 .3rem}.code{font-size:.95rem}
+.creux{background:var(--creux)}
+.etude{padding-top:0}.cas{display:grid;grid-template-columns:5fr 7fr;gap:3.5rem;align-items:center;border-top:1px solid var(--trait);padding-top:2.5rem}.cas>*{min-width:0}.cas h3{margin-top:1.5rem}.cas h3:first-child{margin-top:0}.cas p{margin-top:.35rem;max-width:48ch}.cas .b{border-color:var(--trait)}
+.traces{display:grid;gap:1.8rem}.traces p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;max-width:none;margin:0 0 .5rem}.traces b{font-variant-numeric:tabular-nums}.traces svg text{fill:var(--doux)}
+.filtres{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.filtres button{border:1px solid var(--trait);background:var(--fond);color:var(--encre);border-radius:4px;padding:.45rem .95rem;min-height:2.6rem;font-weight:500}.filtres button:hover{border-color:var(--lien)}
+.filtres [aria-pressed=true]{background:var(--encre);color:var(--fond);border-color:var(--encre)}
+.liste li{display:grid;grid-template-columns:15rem 1fr 13rem;gap:.3rem 2rem;padding:1.05rem 0;border-top:1px solid var(--trait);align-items:baseline}.liste li[hidden]{display:none}
+.liste p{max-width:60ch}.tags{display:flex;flex-wrap:wrap;gap:.2rem 1rem;color:var(--doux);font-size:.95rem}
+.duo{display:grid;grid-template-columns:7fr 5fr;gap:4rem}.duo>*{min-width:0}.duo h2{margin-bottom:1.5rem}
+.comp div{padding:1rem 0;border-top:1px solid var(--trait);display:grid;grid-template-columns:11rem 1fr;gap:.2rem 1.5rem}.comp dt{font-weight:700}.comp dd a{display:block;font-size:.95rem;margin-top:.2rem}
+.par li{padding:1rem 0;border-top:1px solid var(--trait)}.par b{display:block}.par span{color:var(--doux)}
+.trois{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}.trois p{color:var(--doux);margin-top:.4rem}
+.fin{background:var(--ecran);color:var(--clair);--lien:var(--ch1);--trait:var(--grille)}.fin p{color:var(--clair2);max-width:52ch;margin-top:1rem;font-size:1.1rem}.fin h2{margin:0!important}
+.fin .b.plein{background:var(--ch1);border-color:var(--ch1);color:#0a2a2d}
+footer{background:var(--ecran);color:var(--clair2);padding:0 0 2.5rem;font-size:.95rem}footer .l{border-top:1px solid var(--grille);padding-top:1.5rem}
+@media(max-width:58rem){.scope .l,.une,.duo,.cas{grid-template-columns:1fr}.scope .l{padding:2.2rem 0 3rem;gap:2.2rem}.duo,.cas{gap:2.6rem}section{padding:3.5rem 0}.etude{padding-top:0}.liste li{grid-template-columns:1fr}.trois{grid-template-columns:1fr;gap:1.6rem}}
+@media(max-width:40rem){header .l{gap:1rem}header a.o{display:none}.quatre{grid-template-columns:1fr;gap:2.4rem;margin-top:2.8rem}.cmd{grid-template-columns:1fr}.comp div{grid-template-columns:1fr}svg text{font-size:20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--fond);color:var(--encre);font:1.0625rem/1.6 Barlow,"Segoe UI",sans-serif}
-a{color:inherit;text-decoration-color:var(--pi);text-underline-offset:.2em}
-a:hover{color:var(--pi)}
-:focus-visible{outline:3px solid var(--pi);outline-offset:3px}
-.cadre{max-width:68rem;margin:auto;padding:0 1.25rem}
-nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;padding:1.25rem 0;font-weight:500}
-nav a:first-child{margin-right:auto;text-decoration:none;font-weight:600}
-h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
-h1{font-size:clamp(2.7rem,7vw,4.6rem)}
-h2{font-size:2.3rem;margin-bottom:1.5rem}
-h3{font-size:1.55rem}
-p{margin:.6rem 0;max-width:62ch}
-.accueil{display:grid;grid-template-columns:1fr 1.15fr;gap:2.5rem;align-items:center;padding:2.5rem 0 4.5rem}
-.accueil>*{min-width:0}
-.accueil p{font-size:1.2rem;color:var(--doux)}
-.banc{background:var(--carte);border:1px solid var(--trait);padding:1.25rem}
-.banc h2{font-size:1.4rem;margin:0}
-.banc p{font-size:1rem;margin:.25rem 0 .75rem}
-svg{display:block;width:100%;height:auto}
-svg text{font:13px Barlow,sans-serif;fill:var(--doux)}
-.grille{stroke:var(--trait)}
-.reglages{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:.75rem}
-label{display:block;font-weight:500}
-input{width:100%;accent-color:var(--pi);height:1.8rem}
-output{font-variant-numeric:tabular-nums}
-.mesures{display:flex;flex-wrap:wrap;gap:.25rem 2rem;margin:.5rem 0 0}
-.mesures div{display:flex;gap:.5rem}
-dt{color:var(--doux)}dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
-section{padding:3.5rem 0;border-top:1px solid var(--trait)}
-.projet{display:grid;grid-template-columns:15rem 1fr;gap:.5rem 2.5rem;padding:1.6rem 0;border-top:1px solid var(--trait)}
-.projet:first-of-type{border:0;padding-top:0}
-.projet>*{min-width:0}
-.projet p:first-child{margin-top:0}
-.outils{color:var(--doux);font-size:1rem}
-.plan{background:#fff;border:1px solid var(--trait);padding:.75rem;margin-top:1rem;overflow-x:auto}
-.plan img{display:block;width:100%;min-width:34rem;height:auto}
-.applis{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem 2rem}.applis>*{min-width:0}.applis img{display:block;width:100%;height:auto;border:1px solid var(--trait);margin-bottom:.9rem}
-.deux{display:grid;grid-template-columns:1fr 1fr;gap:2rem 3rem}
-ul{margin:.5rem 0;padding-left:1.1rem}li{margin:.35rem 0}
-footer{padding:2.5rem 0 3.5rem;border-top:1px solid var(--trait);color:var(--doux)}
-.deux ul+h3{margin-top:1.75rem}
-@media(max-width:30rem){.reglages{grid-template-columns:1fr}}
-@media(max-width:52rem){.accueil,.projet,.deux,.applis{grid-template-columns:1fr}.accueil{padding-top:1rem}}
+@media print{header,.cmd,.act,.filtres,.vue,#avis,.scope svg{display:none!important}.scope,.fin,footer,.creux{background:none!important;color:#000!important}.scope p,.fin p,.scope strong{color:#000}section{padding:1rem 0}}
 </style>
 </head>
 <body>
-<div class="cadre">
-<nav aria-label="Navigation">
+<a class="saut" href="#applications" data-en="Skip to applications">Aller aux applications</a>
+<header><div class="l">
   <a href="#haut">Mohammed Souilah</a>
-  <a href="#applications">Applications</a><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#ressources">Ressources</a>
-  <a href="https://github.com/souilah-MOHA">GitHub</a>
-</nav>
-
-<main>
-<div class="accueil" id="haut">
+  <a class="o" href="#applications" data-en="Apps">Applications</a><a class="o" href="#projets" data-en="Projects">Projets</a><a class="o" href="#parcours" data-en="Skills">Compétences</a><a href="https://github.com/souilah-MOHA">GitHub</a>
+  <button id="lang" lang="en" aria-label="Switch to English">English</button>
+</div></header>
+<main id="haut">
+<div class="scope"><div class="l">
   <div>
-    <h1>Je fais réagir des machines avec du code.</h1>
-    <p>Je suis étudiant en 2e année de CPGE TSI à Oujda, au Maroc. J'apprends l'automatique, les systèmes embarqués et la programmation en construisant de petits projets.</p>
-    <p>Je cherche une <strong>alternance</strong>.</p>
+    <h1 data-en="I build systems that correct themselves.">Je crée des systèmes qui se règlent tout seuls.</h1>
+    <p data-en="Second-year engineering preparatory student in Oujda, Morocco. I learn control systems, Arduino and Python by building useful tools.">Étudiant en 2e année de CPGE TSI à Oujda, au Maroc. J'apprends l'automatique, l'Arduino et Python en construisant des outils utiles.</p>
+    <p><strong data-en="I am looking for a work-study position.">Je cherche une alternance.</strong></p>
+    <div class="act"><a class="b plein" href="#applications" data-en="Try the apps">Essayer les applications</a><a class="b" href="cv.html" data-en="See my CV (French)">Voir mon CV</a></div>
   </div>
-  <div class="banc">
-    <h2>Règle ce moteur</h2>
-    <p>La vitesse doit atteindre 10 rad/s. Change les gains du correcteur.</p>
-    <svg viewBox="0 0 520 270" role="img" aria-label="Vitesse du moteur en fonction du temps, comparée à la consigne de 10 rad/s">
-      <g id="axes"></g>
-      <path id="courbe" fill="none" stroke="var(--pi)" stroke-width="3" stroke-linejoin="round"/>
-    </svg>
-    <div class="reglages">
-      <label>Proportionnel Kp = <output id="vkp"></output><input id="kp" type="range" min="0.2" max="5" step="0.1" value="1"></label>
-      <label>Intégral Ki = <output id="vki"></output><input id="ki" type="range" min="0" max="10" step="0.5" value="0"></label>
+  <div>
+    <svg id="svg" viewBox="0 0 720 370" role="img" aria-labelledby="avis"><g id="axes"></g><path id="courbe" fill="none" stroke="var(--ch1)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="cmd">
+      <label><span data-en="Proportional gain">Correction directe</span> Kp = <output id="vkp"></output><input id="kp" type="range" min="0.2" max="5" step="0.1" value="1"></label>
+      <label><span data-en="Integral gain">Correction dans la durée</span> Ki = <output id="vki"></output><input id="ki" type="range" min="0" max="10" step="0.5" value="0"></label>
+      <div class="act"><button class="b" id="auto" data-en="Tune the motor">Bien régler le moteur</button><button class="b" id="charge" aria-pressed="false" data-en="Brake the motor at 2 s">Freiner le moteur à 2 s</button></div>
     </div>
-    <dl class="mesures">
-      <div><dt>Écart à 4 s</dt><dd id="err"></dd></div>
-      <div><dt>Dépassement</dt><dd id="dep"></dd></div>
-    </dl>
     <p id="avis" aria-live="polite"></p>
   </div>
-</div>
+</div></div>
 
-<section id="applications">
-  <h2>Applications à essayer</h2>
-  <div class="applis">
-    <article>
-      <a href="sysml-studio/" tabindex="-1" aria-hidden="true"><img src="sysml-studio.png" width="960" height="600" loading="lazy" alt=""></a>
-      <h3><a href="sysml-studio/">SysML Studio</a></h3>
-      <p>Décris ton système avec tes mots. Une IA prépare le texte et les quatre diagrammes SysML se dessinent. <a href="https://github.com/souilah-MOHA/sysml-studio">Voir le code</a></p>
-    </article>
-    <article>
-      <a href="cartes-ia/" tabindex="-1" aria-hidden="true"><img src="cartes-ia.png" width="960" height="600" loading="lazy" alt=""></a>
-      <h3><a href="cartes-ia/">Cartes IA</a></h3>
-      <p>Transforme un cours en questions avec une IA, puis révise au bon moment. <a href="https://github.com/souilah-MOHA/cartes-ia">Voir le code</a></p>
-    </article>
-    <article>
-      <a href="app-facile/" tabindex="-1" aria-hidden="true"><img src="app-facile.png" width="960" height="600" loading="lazy" alt=""></a>
-      <h3><a href="app-facile/">App Facile</a></h3>
-      <p>Crée une petite application avec des phrases « Quand… alors… », puis télécharge-la. <a href="https://github.com/souilah-MOHA/app-facile">Voir le code</a></p>
-    </article>
-    <article>
-      <a href="bouclier-numerique/" tabindex="-1" aria-hidden="true"><img src="bouclier-numerique.png" width="960" height="600" loading="lazy" alt=""></a>
-      <h3><a href="bouclier-numerique/">Bouclier numérique</a></h3>
-      <p>Vérifie un lien, un mot de passe ou un fichier. Rien ne quitte ton navigateur. <a href="https://github.com/souilah-MOHA/bouclier-numerique">Voir le code</a></p>
-    </article>
-    <article>
-      <a href="simulateur-arrosage/" tabindex="-1" aria-hidden="true"><img src="simulateur-arrosage.png" width="960" height="600" loading="lazy" alt=""></a>
-      <h3><a href="simulateur-arrosage/">Simulateur d'arrosage</a></h3>
-      <p>Compare un capteur d'humidité et une minuterie, puis copie le code Arduino. <a href="https://github.com/souilah-MOHA/simulateur-arrosage">Voir le code</a></p>
-    </article>
+<section id="applications"><div class="l">
+  <h2 data-en="Five apps to try">Cinq applications à essayer</h2>
+  <article class="une">
+    <a class="vue" href="sysml-studio/" tabindex="-1" aria-hidden="true"><img src="sysml-studio.webp" width="1200" height="750" alt=""></a>
+    <div>
+      <h3>SysML Studio</h3>
+      <ol><li data-en="Describe your system in your own words.">Décris ton système avec tes mots.</li><li data-en="Paste the request into the AI you prefer.">Colle la demande dans l'IA de ton choix.</li><li data-en="Paste its answer: four diagrams are drawn.">Colle sa réponse : les quatre diagrammes se dessinent.</li></ol>
+      <div class="act"><a class="b plein" href="sysml-studio/" data-en="Open SysML Studio">Ouvrir SysML Studio</a><a class="b" href="https://github.com/souilah-MOHA/sysml-studio" data-en="Source code">Code source</a></div>
+    </div>
+  </article>
+  <div class="quatre">
+      <article>
+        <a class="vue" href="cartes-ia/" tabindex="-1" aria-hidden="true"><img src="cartes-ia.webp" width="960" height="600" loading="lazy" alt=""></a>
+        <h3><a href="cartes-ia/" data-en="AI flashcards">Cartes IA</a></h3>
+        <p data-en="Turn course notes into questions, then review them at the right time.">Transforme un cours en questions, puis révise au bon moment.</p>
+        <a class="code" href="https://github.com/souilah-MOHA/cartes-ia" data-en="Source code">Code source</a>
+      </article>
+      <article>
+        <a class="vue" href="app-facile/" tabindex="-1" aria-hidden="true"><img src="app-facile.webp" width="960" height="600" loading="lazy" alt=""></a>
+        <h3><a href="app-facile/" data-en="Easy app builder">App Facile</a></h3>
+        <p data-en="Build a small app with “when… then…” sentences.">Crée une petite application avec des phrases « Quand… alors… ».</p>
+        <a class="code" href="https://github.com/souilah-MOHA/app-facile" data-en="Source code">Code source</a>
+      </article>
+      <article>
+        <a class="vue" href="bouclier-numerique/" tabindex="-1" aria-hidden="true"><img src="bouclier-numerique.webp" width="960" height="600" loading="lazy" alt=""></a>
+        <h3><a href="bouclier-numerique/" data-en="Digital shield">Bouclier numérique</a></h3>
+        <p data-en="Check a link, a password or a file. Nothing leaves your browser.">Vérifie un lien, un mot de passe ou un fichier, sans rien envoyer.</p>
+        <a class="code" href="https://github.com/souilah-MOHA/bouclier-numerique" data-en="Source code">Code source</a>
+      </article>
+      <article>
+        <a class="vue" href="simulateur-arrosage/" tabindex="-1" aria-hidden="true"><img src="simulateur-arrosage.webp" width="960" height="600" loading="lazy" alt=""></a>
+        <h3><a href="simulateur-arrosage/" data-en="Irrigation simulator">Simulateur d'arrosage</a></h3>
+        <p data-en="Compare a sensor with a timer, then copy the Arduino code.">Compare un capteur et une minuterie, puis copie le code Arduino.</p>
+        <a class="code" href="https://github.com/souilah-MOHA/simulateur-arrosage" data-en="Source code">Code source</a>
+      </article>
   </div>
-</section>
+</div></section>
 
-<section id="projets">
-  <h2>Projets</h2>
-  <article class="projet">
-    <h3><a href="https://github.com/souilah-MOHA/arduino-projets">Arrosage automatique et montages Arduino</a></h3>
+<section class="etude"><div class="l">
+  <h2 data-en="Why use two thresholds to water a plant?">Pourquoi deux seuils pour arroser ?</h2>
+  <div class="cas">
     <div>
-      <p>La pompe démarre quand l'humidité du sol passe sous 30 % et s'arrête au-dessus de 60 %. Ces deux seuils évitent qu'elle s'allume et s'éteigne sans arrêt. Ils viennent de mon TIPE sur la supervision d'une serre.</p>
-      <p>Le dépôt contient aussi des feux tricolores, un variateur et une alarme de distance.</p>
-      <p class="outils">Arduino Uno, C++, capteur d'humidité, relais, HC-SR04</p>
+      <h3 data-en="The problem">Le problème</h3>
+      <p data-en="A moisture sensor always jitters a little. With a single threshold, the pump keeps starting and stopping, and wears out.">Un capteur d'humidité tremble toujours un peu. Avec un seul seuil, la pompe démarre et s'arrête sans cesse, et elle s'use.</p>
+      <h3 data-en="My choice">Mon choix</h3>
+      <p data-en="Two thresholds: the pump starts below 45 % and stops at 60 %. In between, it keeps its state. This is called hysteresis.">Deux seuils : la pompe démarre sous 45 % et s'arrête à 60 %. Entre les deux, elle garde son état. C'est l'hystérésis.</p>
+      <h3 data-en="The limit">La limite</h3>
+      <p data-en="These curves come from a simplified model, not a measurement. The thresholds depend on the plant and the soil.">Ces courbes viennent d’un modèle simplifié, pas d’une mesure. Les seuils dépendent de la plante et du sol.</p>
+      <div class="act"><a class="b" href="simulateur-arrosage/" data-en="Open the full simulator">Ouvrir le simulateur complet</a></div>
     </div>
-  </article>
-  <article class="projet">
-    <h3><a href="https://github.com/souilah-MOHA/simulation-asservissement">Asservissement de vitesse d'un moteur</a></h3>
-    <div>
-      <p>Comparaison des correcteurs P et PI. Le correcteur P laisse une erreur de 3,33 rad/s ; l'action intégrale l'annule. C'est le modèle que tu peux régler en haut de cette page.</p>
-      <p class="outils">Python, NumPy, Matplotlib</p>
-    </div>
-  </article>
-  <article class="projet">
-    <h3><a href="https://github.com/souilah-MOHA/outils-quotidiens">Outils quotidiens</a></h3>
-    <div>
-      <p>Trois programmes pour gagner du temps : ranger un dossier (avec retour en arrière), trouver les fichiers en double et créer un planning de révision pour son agenda.</p>
-      <p class="outils">Python, sans bibliothèque externe, tests automatiques</p>
-    </div>
-  </article>
-  <article class="projet">
-    <h3><a href="https://github.com/souilah-MOHA/skill-atelier">Atelier complet, une skill pour Claude</a></h3>
-    <div>
-      <p>Une seule méthode pour guider l'IA dans le design, le montage vidéo, la programmation, la recherche et la sécurité.</p>
-    </div>
-  </article>
-  <article class="projet">
-    <h3><a href="https://github.com/souilah-MOHA/pieces-mecaniques">Pièces mécaniques</a></h3>
-    <div>
-      <p>Plaque percée, entretoise et équerre, en STEP et STL avec leurs dessins cotés. Les modèles sont générés par du code ; je vais les redessiner dans SolidWorks.</p>
-      <p class="outils">Python, CadQuery</p>
-      <div class="plan"><img src="dessins.png" width="1631" height="562" loading="lazy" alt="Dessins cotés d'une plaque de 80 sur 50 mm, d'une entretoise de diamètre 20 mm et d'une équerre de 40 sur 40 mm"></div>
-    </div>
-  </article>
-  <article class="projet">
-    <h3><a href="https://github.com/souilah-MOHA/python-projets">Bases de Python</a></h3>
-    <div>
-      <p>Calculatrice, moyenne avec coefficients, loi d'Ohm et jeu du nombre mystère.</p>
-    </div>
-  </article>
-  <article class="projet">
-    <h3><a href="https://github.com/souilah-MOHA/outils-prepa">Outils de prépa</a></h3>
-    <div>
-      <p>Deux scripts qui m'aident à classer mes annales de concours par matière et par chapitre.</p>
-      <p class="outils">Node.js</p>
-    </div>
-  </article>
-</section>
-
-<section id="parcours">
-  <h2>Parcours</h2>
-  <div class="deux">
-    <div>
-      <h3>Formation</h3>
-      <ul><li>Classes préparatoires TSI, 2e année, Oujda</li><li>Baccalauréat Sciences et Technologies Électriques, 2025, mention Très bien</li></ul>
-      <h3>Langues</h3>
-      <ul><li>Arabe : langue maternelle</li><li>Français : B1</li><li>Anglais : A2, en progression</li></ul>
-    </div>
-    <div>
-      <h3>Outils</h3>
-      <ul><li>Python, Arduino</li><li>Scilab Xcos, Proteus</li><li>SolidWorks</li></ul>
-      <h3>Clubs et compétitions</h3>
-      <ul><li>MIATHON 03, équipe AGRO-AXIS, Université Mohammed Premier</li><li>Sys Robot (robotique) et Club AI</li><li>AGORA, designer graphique</li></ul>
-    </div>
+    <div class="traces" id="traces"></div>
   </div>
-</section>
+</div></section>
 
-<section id="ressources">
-  <h2>Ressources gratuites</h2>
-  <p>Trois listes pour apprendre et créer sans payer :</p>
-  <ul>
-    <li><a href="https://github.com/souilah-MOHA/souilah-MOHA/blob/main/IA.md">IA : outils et nouveautés</a></li>
-    <li><a href="https://github.com/souilah-MOHA/souilah-MOHA/blob/main/OUTILS-LIBRES.md">Outils libres pour remplacer les logiciels payants</a></li>
-    <li><a href="https://github.com/souilah-MOHA/souilah-MOHA/blob/main/RESSOURCES.md">Cours et simulateurs</a></li>
+<section id="projets" class="creux"><div class="l">
+  <h2 data-en="All projects">Tous les projets</h2>
+  <div class="filtres" role="group" aria-label="Filtrer / Filter"><button data-f="" aria-pressed="true" data-en="All">Tous</button><button data-f="Automatique" aria-pressed="false" data-en="Control">Automatique</button><button data-f="Arduino" aria-pressed="false" data-en="Arduino">Arduino</button><button data-f="Python" aria-pressed="false" data-en="Python">Python</button><button data-f="IA" aria-pressed="false" data-en="AI">IA</button><button data-f="CAO" aria-pressed="false" data-en="CAD">CAO</button><button data-f="Web" aria-pressed="false" data-en="Web">Web</button></div>
+  <ul class="liste" id="liste">
+      <li data-t="Arduino"><h3><a href="https://github.com/souilah-MOHA/arduino-projets" data-en="Arduino builds">Montages Arduino</a></h3><p data-en="Two-threshold irrigation, traffic lights, dimmer, distance alarm.">Arrosage automatique à deux seuils, feux tricolores, variateur, alarme de distance.</p><span class="tags"><span data-en="Arduino">Arduino</span></span></li>
+      <li data-t="Automatique Python"><h3><a href="https://github.com/souilah-MOHA/simulation-asservissement" data-en="Motor speed control">Asservissement d'un moteur</a></h3><p data-en="P and PI controllers compared: integral action removes the 3.33 rad/s error.">Correcteurs P et PI comparés : l'action intégrale annule l'erreur de 3,33 rad/s.</p><span class="tags"><span data-en="Control">Automatique</span><span data-en="Python">Python</span></span></li>
+      <li data-t="Automatique Arduino Web"><h3><a href="https://github.com/souilah-MOHA/simulateur-arrosage" data-en="Irrigation simulator">Simulateur d'arrosage</a></h3><p data-en="Seven-day soil moisture model with generated Arduino code.">Modèle d'humidité du sol sur 7 jours et code Arduino généré.</p><span class="tags"><span data-en="Control">Automatique</span><span data-en="Arduino">Arduino</span><span data-en="Web">Web</span></span></li>
+      <li data-t="IA Web"><h3><a href="https://github.com/souilah-MOHA/sysml-studio" data-en="SysML Studio">SysML Studio</a></h3><p data-en="Four diagram types created from text.">Quatre types de diagrammes créés à partir de texte.</p><span class="tags"><span data-en="AI">IA</span><span data-en="Web">Web</span></span></li>
+      <li data-t="IA Web"><h3><a href="https://github.com/souilah-MOHA/cartes-ia" data-en="AI flashcards">Cartes IA</a></h3><p data-en="Spaced repetition with AI-prepared cards.">Répétition espacée et cartes préparées avec une IA.</p><span class="tags"><span data-en="AI">IA</span><span data-en="Web">Web</span></span></li>
+      <li data-t="IA"><h3><a href="https://github.com/souilah-MOHA/skill-atelier" data-en="Complete workshop">Atelier complet</a></h3><p data-en="A Claude skill for design, video, code and research.">Une skill Claude pour le design, le montage, le code et la recherche.</p><span class="tags"><span data-en="AI">IA</span></span></li>
+      <li data-t="Web"><h3><a href="https://github.com/souilah-MOHA/app-facile" data-en="Easy app builder">App Facile</a></h3><p data-en="Rule engine with single-file export.">Moteur de règles et export en un seul fichier.</p><span class="tags"><span data-en="Web">Web</span></span></li>
+      <li data-t="Web"><h3><a href="https://github.com/souilah-MOHA/bouclier-numerique" data-en="Digital shield">Bouclier numérique</a></h3><p data-en="Link analysis, passwords and SHA-256 checks.">Analyse de liens, mots de passe et empreintes SHA-256.</p><span class="tags"><span data-en="Web">Web</span></span></li>
+      <li data-t="Python"><h3><a href="https://github.com/souilah-MOHA/outils-quotidiens" data-en="Everyday tools">Outils quotidiens</a></h3><p data-en="Sort a folder, find duplicates, build a schedule. Tested on Windows and Linux.">Ranger un dossier, trouver les doublons, créer un planning. Testé sous Windows et Linux.</p><span class="tags"><span data-en="Python">Python</span></span></li>
+      <li data-t="CAO Python"><h3><a href="https://github.com/souilah-MOHA/pieces-mecaniques" data-en="Mechanical parts">Pièces mécaniques</a></h3><p data-en="Plate, spacer and bracket in STEP and STL, generated by code.">Plaque, entretoise et équerre en STEP et STL, générées par du code.</p><span class="tags"><span data-en="CAD">CAO</span><span data-en="Python">Python</span></span></li>
+      <li data-t="Python"><h3><a href="https://github.com/souilah-MOHA/python-projets" data-en="Python basics">Bases de Python</a></h3><p data-en="Calculator, weighted average, Ohm&#x27;s law, guessing game.">Calculatrice, moyenne, loi d'Ohm, jeu du nombre mystère.</p><span class="tags"><span data-en="Python">Python</span></span></li>
+      <li data-t="Web"><h3><a href="https://github.com/souilah-MOHA/outils-prepa" data-en="Study scripts">Outils de prépa</a></h3><p data-en="Sort past exam papers by subject and chapter.">Classer des annales de concours par matière et par chapitre.</p><span class="tags"><span data-en="Web">Web</span></span></li>
   </ul>
-  <p>Pour commencer :</p>
-  <ul>
-    <li><a href="https://wokwi.com/">Wokwi</a> : simuler un montage Arduino dans le navigateur</li>
-    <li><a href="https://matlabacademy.mathworks.com/details/control-design-onramp-with-simulink/controls">Control Design Onramp</a> : régler un correcteur PID avec Simulink</li>
-    <li><a href="https://www.netacad.com/courses/python-essentials-1?courseLang=en-US">Python Essentials 1</a> : apprendre Python avec Cisco</li>
-  </ul>
-</section>
+</div></section>
 
-<section lang="en">
-  <h2>In English</h2>
-  <p>I am an engineering preparatory student in Oujda, Morocco. I build small projects in control systems, Arduino and Python, and I am looking for a work-study position. You can see my code on <a href="https://github.com/souilah-MOHA">GitHub</a>.</p>
-</section>
+<section id="parcours"><div class="l duo">
+  <div><h2 data-en="Skills, with proof">Compétences, avec preuves</h2><dl class="comp"><div><dt data-en="Control systems">Automatique</dt><dd><span data-en="P and PI controllers, step response, Scilab Xcos">Correcteurs P et PI, réponse indicielle, Scilab Xcos</span> <a href="https://github.com/souilah-MOHA/simulation-asservissement" data-en="Proof: motor control">Preuve : asservissement d'un moteur</a></dd></div><div><dt data-en="Arduino and sensors">Arduino et capteurs</dt><dd><span data-en="Thresholds, relays, sensors, Proteus">Seuils, relais, capteurs, Proteus</span> <a href="https://github.com/souilah-MOHA/arduino-projets" data-en="Proof: six builds">Preuve : six montages</a></dd></div><div><dt data-en="Python">Python</dt><dd><span data-en="Files, calculation, automated tests">Fichiers, calcul, tests automatiques</span> <a href="https://github.com/souilah-MOHA/outils-quotidiens" data-en="Proof: everyday tools">Preuve : outils quotidiens</a></dd></div><div><dt data-en="CAD">CAO</dt><dd><span data-en="SolidWorks, STEP, dimensioned drawings">SolidWorks, STEP, dessins cotés</span> <a href="https://github.com/souilah-MOHA/pieces-mecaniques" data-en="Proof: mechanical parts">Preuve : pièces mécaniques</a></dd></div><div><dt data-en="Systems engineering">Ingénierie système</dt><dd><span data-en="SysML: requirements, blocks, flows">SysML : exigences, blocs, flux</span> <a href="https://github.com/souilah-MOHA/sysml-studio" data-en="Proof: SysML Studio">Preuve : SysML Studio</a></dd></div></dl></div>
+  <div><h2 data-en="Background">Parcours</h2><ul class="par">
+    <li><b data-en="Engineering preparatory classes (TSI), 2nd year">Classes préparatoires TSI, 2e année</b><span>Oujda</span></li>
+    <li><b data-en="Baccalaureate in Electrical Science and Technology">Baccalauréat Sciences et Technologies Électriques</b><span data-en="2025, highest honours">2025, mention Très bien</span></li>
+    <li><b>MIATHON 03</b><span data-en="Programming marathon, team AGRO-AXIS">Marathon de programmation, équipe AGRO-AXIS</span></li>
+    <li><b data-en="Clubs">Clubs</b><span data-en="Sys Robot, AI Club, AGORA (graphic designer)">Sys Robot, Club AI, AGORA (designer graphique)</span></li>
+    <li><b data-en="Languages">Langues</b><span data-en="Arabic (native), French B1, English A2">Arabe (maternelle), français B1, anglais A2</span></li>
+  </ul></div>
+</div></section>
+
+<section class="creux"><div class="l">
+  <h2 data-en="Learn and create for free">Apprendre et créer gratuitement</h2>
+  <div class="trois">
+    <div><h3><a href="https://github.com/souilah-MOHA/souilah-MOHA/blob/main/IA.md" data-en="Artificial intelligence">Intelligence artificielle</a></h3><p data-en="AI tools to study, create and work offline.">Des IA pour étudier, créer et travailler hors ligne.</p></div>
+    <div><h3><a href="https://github.com/souilah-MOHA/souilah-MOHA/blob/main/OUTILS-LIBRES.md" data-en="Free software">Outils libres</a></h3><p data-en="What to use instead of Photoshop, Premiere or MATLAB.">Que choisir à la place de Photoshop, Premiere ou MATLAB.</p></div>
+    <div><h3><a href="https://github.com/souilah-MOHA/souilah-MOHA/blob/main/RESSOURCES.md" data-en="Courses and simulators">Cours et simulateurs</a></h3><p data-en="Arduino, control, Python and engineering projects.">Arduino, automatique, Python et projets d'ingénieurs.</p></div>
+  </div>
+</div></section>
+
+<section class="fin"><div class="l">
+  <h2 data-en="Have a work-study position to offer?">Une alternance à proposer ?</h2>
+  <p data-en="My projects show what I can do and what I am still learning. All the code is public.">Mes projets montrent ce que je sais faire et ce que j’apprends encore. Tout le code est public.</p>
+  <div class="act"><a class="b plein" href="https://github.com/souilah-MOHA" data-en="See my GitHub profile">Voir mon profil GitHub</a><a class="b" href="cv.html" data-en="See my CV (French)">Voir mon CV</a></div>
+</div></section>
 </main>
-<footer>Site et projets réalisés avec l'aide d'une IA (Claude).</footer>
-</div>
-
+<footer><div class="l" data-en="Site and projects made with the help of an AI (Claude). Archivo typeface, OFL licence.">Site et projets réalisés avec l'aide d'une IA (Claude). Police Archivo, licence OFL.</div></footer>
 <script>
-// Même modèle que simulation.py : tau * dw/dt + w = K * u
+'use strict';
+const $ = i => document.getElementById(i);
+let en = false, charge = false;
+
+/* Même modèle que le projet simulation-asservissement : tau * dw/dt + w = K * u */
 const K = 2, TAU = 0.5, CONSIGNE = 10, U_MAX = 12, DT = 0.001, DUREE = 4;
-const $ = id => document.getElementById(id);
-const x = t => 40 + t / DUREE * 465;
-const y = w => 235 - w / 16 * 220;
-const fr = (n, d) => n.toFixed(d).replace(".", ",");
+const x = t => 44 + t / DUREE * 660, y = w => 326 - w / 16 * 300;
+const nb = (n, d) => en ? n.toFixed(d) : n.toFixed(d).replace('.', ',');
 
 function simuler(kp, ki) {
   let w = 0, integrale = 0;
-  const vitesses = [0];
+  const v = [0];
   for (let i = 0; i < DUREE / DT - 1; i++) {
-    const erreur = CONSIGNE - w;
-    let u = kp * erreur + ki * integrale;
-    if (Math.abs(u) < U_MAX) integrale += erreur * DT; // pas d'intégration en saturation
+    const e = CONSIGNE - w;
+    let u = kp * e + ki * integrale;
+    if (Math.abs(u) < U_MAX) integrale += e * DT; // pas d'intégration en saturation
     u = Math.max(-U_MAX, Math.min(U_MAX, u));
-    w += DT * (K * u - w) / TAU;
-    vitesses.push(w);
+    w += DT * (K * u - w - (charge && i * DT >= 2 ? 6 : 0)) / TAU;
+    v.push(w);
   }
-  return vitesses;
+  return v;
 }
-
-let axes = "";
-for (const v of [0, 5, 10, 15])
-  axes += `<line class="grille" x1="40" x2="505" y1="${y(v)}" y2="${y(v)}"/><text x="32" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
-for (const t of [0, 1, 2, 3, 4])
-  axes += `<text x="${x(t)}" y="256" text-anchor="middle">${t} s</text>`;
-axes += `<line x1="40" x2="505" y1="${y(10)}" y2="${y(10)}" stroke="var(--p)" stroke-width="2" stroke-dasharray="7 5"/><text x="505" y="${y(10) - 8}" text-anchor="end">consigne</text><text x="40" y="12">rad/s</text>`;
-$("axes").innerHTML = axes;
-
+function axes() {
+  let s = '';
+  for (let i = 0; i <= 8; i++) s += `<line x1="${x(i / 2)}" x2="${x(i / 2)}" y1="${y(16)}" y2="${y(0)}" stroke="var(--grille)"/>`;
+  for (const v of [0, 5, 10, 15]) s += `<line x1="44" x2="704" y1="${y(v)}" y2="${y(v)}" stroke="var(--grille)"/><text x="34" y="${y(v) + 5}" text-anchor="end">${v}</text>`;
+  for (const t of [0, 1, 2, 3, 4]) s += `<text x="${x(t)}" y="356" text-anchor="middle">${t} s</text>`;
+  $('axes').innerHTML = s + `<line x1="44" x2="704" y1="${y(10)}" y2="${y(10)}" stroke="var(--ch2)" stroke-width="2.5" stroke-dasharray="9 7"/><text x="698" y="${y(10) - 11}" text-anchor="end" style="fill:var(--ch2)">${en ? 'target speed' : 'vitesse demandée'}</text><text x="52" y="${y(15) + 20}">rad/s</text>`;
+}
 function dessiner() {
-  const kp = +$("kp").value, ki = +$("ki").value, w = simuler(kp, ki);
-  $("courbe").setAttribute("d", w.filter((_, i) => i % 20 === 0)
-    .map((v, i) => `${i ? "L" : "M"}${x(i * 20 * DT).toFixed(1)} ${y(v).toFixed(1)}`).join(""));
-  const ecart = CONSIGNE - w.at(-1), dep = Math.max(0, Math.max(...w) - CONSIGNE) / CONSIGNE * 100;
-  $("vkp").value = fr(kp, 1);
-  $("vki").value = fr(ki, 1);
-  $("err").textContent = fr(Math.abs(ecart), 2) + " rad/s";
-  $("dep").textContent = fr(dep, 0) + " %";
-  $("avis").textContent = ki === 0
-    ? "Sans action intégrale, la vitesse n'atteint jamais la consigne. Augmente Ki."
-    : dep > 5 ? "La vitesse dépasse la consigne : l'action intégrale est trop forte pour ce Kp."
-    : Math.abs(ecart) < 0.1 ? "La consigne est atteinte, sans dépassement gênant."
-    : "La vitesse se rapproche de la consigne, mais lentement.";
+  const kp = +$('kp').value, ki = +$('ki').value, v = simuler(kp, ki);
+  $('courbe').setAttribute('d', 'M' + v.filter((_, i) => i % 20 === 0).map((w, i) => x(i * 20 * DT).toFixed(1) + ' ' + y(w).toFixed(1)).join('L'));
+  $('vkp').value = nb(kp, 1); $('vki').value = nb(ki, 1);
+  const ecart = CONSIGNE - v.at(-1), dep = Math.max(0, Math.max(...v) - CONSIGNE) * 10;
+  $('avis').textContent = ki === 0
+    ? (en ? `The motor stays ${nb(ecart, 2)} rad/s below the target. Increase Ki to fix it.` : `Le moteur reste ${nb(ecart, 2)} rad/s sous la vitesse demandée. Augmente Ki pour corriger.`)
+    : dep > 5 ? (en ? `The motor overshoots by ${nb(dep, 0)} %. Lower Ki or raise Kp.` : `Le moteur dépasse de ${nb(dep, 0)} %. Baisse Ki ou augmente Kp.`)
+    : Math.abs(ecart) < 0.1 ? (charge ? (en ? 'Braked at 2 s, the motor returns to the target by itself.' : 'Freiné à 2 s, le moteur revient seul à la vitesse demandée.') : (en ? 'Target reached. Now try braking the motor.' : 'Vitesse atteinte. Essaie maintenant de freiner le moteur.'))
+    : (en ? `Still ${nb(Math.abs(ecart), 2)} rad/s off after 4 s.` : `Encore ${nb(Math.abs(ecart), 2)} rad/s d’écart après 4 s.`);
 }
-$("kp").oninput = $("ki").oninput = dessiner;
-dessiner();
+$('kp').oninput = $('ki').oninput = dessiner;
+$('charge').onclick = () => { charge = !charge; $('charge').setAttribute('aria-pressed', charge); dessiner(); };
+let anim = 0;
+$('auto').onclick = () => { // les curseurs glissent vers le bon réglage, pour montrer l'effet
+  cancelAnimationFrame(anim);
+  const a = +$('kp').value, b = +$('ki').value, t0 = performance.now(), duree = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 900;
+  const pas = t => { const p = Math.min(1, Math.max(0, t - t0) / duree), q = 1 - (1 - p) ** 3; $('kp').value = a + (3 - a) * q; $('ki').value = b + (6 - b) * q; dessiner(); if (p < 1) anim = requestAnimationFrame(pas); };
+  anim = requestAnimationFrame(pas);
+};
+
+/* Un ou deux seuils : même sol, même bruit de capteur, 12 heures. */
+function pompe(bas, haut) {
+  let h = 52, on = false, demarrages = 0, graine = 7;
+  const sol = [], etat = [];
+  for (let i = 0; i < 720; i++) {
+    graine = graine * 16807 % 2147483647; // bruit reproductible
+    const lu = h + (graine / 2147483647 - 0.5) * 3;
+    if (!on && lu < bas) { on = true; demarrages++; } else if (on && lu >= haut) on = false;
+    h += on ? 0.9 : -0.07;
+    sol.push(h); etat.push(on);
+  }
+  return { sol, etat, demarrages };
+}
+function traces() {
+  const X = i => 40 + i / 720 * 650, Y = h => 150 - (h - 35) * 4.4;
+  $('traces').innerHTML = [[45, 45, en ? 'One threshold' : 'Un seul seuil'], [45, 60, en ? 'Two thresholds' : 'Deux seuils']].map(([b, h, nom]) => {
+    const r = pompe(b, h);
+    let barres = '';
+    r.etat.forEach((o, i) => { if (o) barres += `<rect x="${X(i).toFixed(1)}" y="164" width="1.4" height="16" fill="var(--lien)"/>`; });
+    const n = r.demarrages;
+    return `<div><p><b>${nom}</b><b>${n} ${en ? 'pump starts in 12 h' : (n > 1 ? 'démarrages' : 'démarrage') + ' en 12 h'}</b></p><svg viewBox="0 0 700 190" role="img" aria-label="${nom}">` +
+      [...new Set([b, h])].map(v => `<line x1="40" x2="690" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--doux)" stroke-dasharray="3 6"/><text x="33" y="${Y(v) + 5}" text-anchor="end">${v}</text>`).join('') +
+      `<path d="M${r.sol.map((v, i) => X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join('L')}" fill="none" stroke="var(--encre)" stroke-width="2.5" stroke-linejoin="round"/><line x1="40" x2="690" y1="180" y2="180" stroke="var(--trait)"/>${barres}<text x="33" y="178" text-anchor="end">${en ? 'on' : 'ON'}</text></svg></div>`;
+  }).join('');
+}
+
+for (const b of document.querySelectorAll('[data-f]')) b.onclick = () => {
+  for (const c of document.querySelectorAll('[data-f]')) c.setAttribute('aria-pressed', c === b);
+  for (const l of document.querySelectorAll('#liste li')) l.hidden = b.dataset.f !== '' && !l.dataset.t.split(' ').includes(b.dataset.f);
+};
+
+function langue(v) {
+  en = v;
+  document.documentElement.lang = en ? 'en' : 'fr';
+  for (const e of document.querySelectorAll('[data-en]')) { e.dataset.fr ??= e.textContent; e.textContent = en ? e.dataset.en : e.dataset.fr; }
+  document.title = en ? 'Mohammed Souilah: control systems, Arduino and Python' : 'Mohammed Souilah : automatique, Arduino et Python';
+  $('lang').textContent = en ? 'Français' : 'English'; $('lang').lang = en ? 'fr' : 'en'; $('lang').setAttribute('aria-label', en ? 'Passer en français' : 'Switch to English');
+  axes(); dessiner(); traces();
+}
+$('lang').onclick = () => { langue(!en); const u = new URL(location); en ? u.searchParams.set('lang', 'en') : u.searchParams.delete('lang'); try { history.replaceState(null, '', u); } catch (e) { /* page ouverte en local */ } };
+langue(new URLSearchParams(location.search).get('lang') === 'en');
 </script>
 </body>
 </html>
