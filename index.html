@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mohammed Souilah : automatique, Arduino et Python</title>
-<meta name="description" content="Portfolio de Mohammed Souilah, étudiant en CPGE TSI au Maroc, en recherche d'alternance. Cinq applications à essayer et douze projets.">
+<meta name="description" content="Portfolio de Mohammed Souilah, étudiant en CPGE TSI au Maroc, en recherche d'alternance. Six applications à essayer et treize projets.">
 <meta property="og:title" content="Mohammed Souilah : automatique, Arduino et Python">
-<meta property="og:description" content="Cinq applications à essayer et douze projets, avec leur code.">
+<meta property="og:description" content="Six applications à essayer et treize projets, avec leur code.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://souilah-moha.github.io/">
 <meta property="og:image" content="https://souilah-moha.github.io/partage.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a2a2d">
@@ -47,7 +47,7 @@ input[type=range]{width:100%;height:1.9rem;margin:0;accent-color:var(--ch1)}
 .scope #avis{font-size:1rem;max-width:none;margin-top:.9rem;min-height:3.2em}
 section{padding:5rem 0}
 section>.l>h2{margin-bottom:2rem}
-.une{display:grid;grid-template-columns:7fr 5fr;gap:3rem;align-items:center}.une>*,.quatre>*{min-width:0}
+.une{display:grid;grid-template-columns:7fr 5fr;gap:3rem;align-items:center}.une>*,.quatre>*{min-width:0}.inv{grid-template-columns:5fr 7fr;margin-top:4.5rem}
 .vue{display:block;background:var(--creux);border:1px solid var(--trait);border-radius:6px;overflow:hidden}.vue:hover{border-color:var(--lien)}
 .vue img{display:block;width:100%;height:auto}
 .une h3{font-size:1.9rem;font-stretch:115%}.une ol{margin:1.2rem 0 1.6rem;padding-left:1.3rem}.une li{margin:.45rem 0;padding-left:.3rem}.une li::marker{font-weight:700;color:var(--lien)}
@@ -69,7 +69,7 @@ section>.l>h2{margin-bottom:2rem}
 .fin{background:var(--ecran);color:var(--clair);--lien:var(--ch1);--trait:var(--grille)}.fin p{color:var(--clair2);max-width:52ch;margin-top:1rem;font-size:1.1rem}.fin h2{margin:0!important}
 .fin .b.plein{background:var(--ch1);border-color:var(--ch1);color:#0a2a2d}
 footer{background:var(--ecran);color:var(--clair2);padding:0 0 2.5rem;font-size:.95rem}footer .l{border-top:1px solid var(--grille);padding-top:1.5rem}
-@media(max-width:58rem){.scope .l,.une,.duo,.cas{grid-template-columns:1fr}.scope .l{padding:2.2rem 0 3rem;gap:2.2rem}.duo,.cas{gap:2.6rem}section{padding:3.5rem 0}.etude{padding-top:0}.liste li{grid-template-columns:1fr}.trois{grid-template-columns:1fr;gap:1.6rem}}
+@media(max-width:58rem){.scope .l,.une,.inv,.duo,.cas{grid-template-columns:1fr}.scope .l{padding:2.2rem 0 3rem;gap:2.2rem}.duo,.cas{gap:2.6rem}section{padding:3.5rem 0}.etude{padding-top:0}.liste li{grid-template-columns:1fr}.trois{grid-template-columns:1fr;gap:1.6rem}}
 @media(max-width:40rem){header .l{gap:1rem}header a.o{display:none}.quatre{grid-template-columns:1fr;gap:2.4rem;margin-top:2.8rem}.cmd{grid-template-columns:1fr}.comp div{grid-template-columns:1fr}svg text{font-size:20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{header,.cmd,.act,.filtres,.vue,#avis,.scope svg{display:none!important}.scope,.fin,footer,.creux{background:none!important;color:#000!important}.scope p,.fin p,.scope strong{color:#000}section{padding:1rem 0}}
@@ -102,7 +102,7 @@ footer{background:var(--ecran);color:var(--clair2);padding:0 0 2.5rem;font-size:
 </div></div>
 
 <section id="applications"><div class="l">
-  <h2 data-en="Five apps to try">Cinq applications à essayer</h2>
+  <h2 data-en="Six apps to try">Six applications à essayer</h2>
   <article class="une">
     <a class="vue" href="sysml-studio/" tabindex="-1" aria-hidden="true"><img src="sysml-studio.webp" width="1200" height="750" alt=""></a>
     <div>
@@ -110,6 +110,15 @@ footer{background:var(--ecran);color:var(--clair2);padding:0 0 2.5rem;font-size:
       <ol><li data-en="Describe your system in your own words.">Décris ton système avec tes mots.</li><li data-en="Paste the request into the AI you prefer.">Colle la demande dans l'IA de ton choix.</li><li data-en="Paste its answer: four diagrams are drawn.">Colle sa réponse : les quatre diagrammes se dessinent.</li></ol>
       <div class="act"><a class="b plein" href="sysml-studio/" data-en="Open SysML Studio">Ouvrir SysML Studio</a><a class="b" href="https://github.com/souilah-MOHA/sysml-studio" data-en="Source code">Code source</a></div>
     </div>
+  </article>
+  <article class="une inv">
+    <div>
+      <h3>Bode Facile</h3>
+      <ol><li data-en="Choose a system and its values.">Choisis un système et ses valeurs.</li><li data-en="Add the P, I and D actions.">Ajoute les actions P, I et D.</li><li data-en="Read the margins, error and response time.">Lis les marges, l’erreur et le temps de réponse.</li></ol>
+      <p style="margin-bottom:1.6rem" data-en="Calculations checked against SciPy on 3,000 random systems.">Calculs comparés à SciPy sur 3000 systèmes tirés au hasard.</p>
+      <div class="act"><a class="b plein" href="bode-facile/" data-en="Open Bode Facile">Ouvrir Bode Facile</a><a class="b" href="https://github.com/souilah-MOHA/bode-facile" data-en="Source code">Code source</a></div>
+    </div>
+    <a class="vue" href="bode-facile/" tabindex="-1" aria-hidden="true"><img src="bode-facile.webp" width="1200" height="750" loading="lazy" alt=""></a>
   </article>
   <div class="quatre">
       <article>
@@ -159,6 +168,7 @@ footer{background:var(--ecran);color:var(--clair2);padding:0 0 2.5rem;font-size:
   <h2 data-en="All projects">Tous les projets</h2>
   <div class="filtres" role="group" aria-label="Filtrer / Filter"><button data-f="" aria-pressed="true" data-en="All">Tous</button><button data-f="Automatique" aria-pressed="false" data-en="Control">Automatique</button><button data-f="Arduino" aria-pressed="false" data-en="Arduino">Arduino</button><button data-f="Python" aria-pressed="false" data-en="Python">Python</button><button data-f="IA" aria-pressed="false" data-en="AI">IA</button><button data-f="CAO" aria-pressed="false" data-en="CAD">CAO</button><button data-f="Web" aria-pressed="false" data-en="Web">Web</button></div>
   <ul class="liste" id="liste">
+      <li data-t="Automatique Web"><h3><a href="https://github.com/souilah-MOHA/bode-facile" data-en="Bode Facile">Bode Facile</a></h3><p data-en="PID tuning: Bode plot, margins, step response and Scilab code.">Correcteur PID : diagramme de Bode, marges, réponse à un échelon et code Scilab.</p><span class="tags"><span data-en="Control">Automatique</span><span data-en="Web">Web</span></span></li>
       <li data-t="Arduino"><h3><a href="https://github.com/souilah-MOHA/arduino-projets" data-en="Arduino builds">Montages Arduino</a></h3><p data-en="Two-threshold irrigation, traffic lights, dimmer, distance alarm.">Arrosage automatique à deux seuils, feux tricolores, variateur, alarme de distance.</p><span class="tags"><span data-en="Arduino">Arduino</span></span></li>
       <li data-t="Automatique Python"><h3><a href="https://github.com/souilah-MOHA/simulation-asservissement" data-en="Motor speed control">Asservissement d'un moteur</a></h3><p data-en="P and PI controllers compared: integral action removes the 3.33 rad/s error.">Correcteurs P et PI comparés : l'action intégrale annule l'erreur de 3,33 rad/s.</p><span class="tags"><span data-en="Control">Automatique</span><span data-en="Python">Python</span></span></li>
       <li data-t="Automatique Arduino Web"><h3><a href="https://github.com/souilah-MOHA/simulateur-arrosage" data-en="Irrigation simulator">Simulateur d'arrosage</a></h3><p data-en="Seven-day soil moisture model with generated Arduino code.">Modèle d'humidité du sol sur 7 jours et code Arduino généré.</p><span class="tags"><span data-en="Control">Automatique</span><span data-en="Arduino">Arduino</span><span data-en="Web">Web</span></span></li>
@@ -175,7 +185,7 @@ footer{background:var(--ecran);color:var(--clair2);padding:0 0 2.5rem;font-size:
 </div></section>
 
 <section id="parcours"><div class="l duo">
-  <div><h2 data-en="Skills, with proof">Compétences, avec preuves</h2><dl class="comp"><div><dt data-en="Control systems">Automatique</dt><dd><span data-en="P and PI controllers, step response, Scilab Xcos">Correcteurs P et PI, réponse indicielle, Scilab Xcos</span> <a href="https://github.com/souilah-MOHA/simulation-asservissement" data-en="Proof: motor control">Preuve : asservissement d'un moteur</a></dd></div><div><dt data-en="Arduino and sensors">Arduino et capteurs</dt><dd><span data-en="Thresholds, relays, sensors, Proteus">Seuils, relais, capteurs, Proteus</span> <a href="https://github.com/souilah-MOHA/arduino-projets" data-en="Proof: six builds">Preuve : six montages</a></dd></div><div><dt data-en="Python">Python</dt><dd><span data-en="Files, calculation, automated tests">Fichiers, calcul, tests automatiques</span> <a href="https://github.com/souilah-MOHA/outils-quotidiens" data-en="Proof: everyday tools">Preuve : outils quotidiens</a></dd></div><div><dt data-en="CAD">CAO</dt><dd><span data-en="SolidWorks, STEP, dimensioned drawings">SolidWorks, STEP, dessins cotés</span> <a href="https://github.com/souilah-MOHA/pieces-mecaniques" data-en="Proof: mechanical parts">Preuve : pièces mécaniques</a></dd></div><div><dt data-en="Systems engineering">Ingénierie système</dt><dd><span data-en="SysML: requirements, blocks, flows">SysML : exigences, blocs, flux</span> <a href="https://github.com/souilah-MOHA/sysml-studio" data-en="Proof: SysML Studio">Preuve : SysML Studio</a></dd></div></dl></div>
+  <div><h2 data-en="Skills, with proof">Compétences, avec preuves</h2><dl class="comp"><div><dt data-en="Control systems">Automatique</dt><dd><span data-en="P, PI and PID controllers, Bode plots, Scilab Xcos">Correcteurs P, PI et PID, Bode, Scilab Xcos</span> <a href="https://github.com/souilah-MOHA/bode-facile" data-en="Proof: Bode Facile">Preuve : Bode Facile</a></dd></div><div><dt data-en="Arduino and sensors">Arduino et capteurs</dt><dd><span data-en="Thresholds, relays, sensors, Proteus">Seuils, relais, capteurs, Proteus</span> <a href="https://github.com/souilah-MOHA/arduino-projets" data-en="Proof: six builds">Preuve : six montages</a></dd></div><div><dt data-en="Python">Python</dt><dd><span data-en="Files, calculation, automated tests">Fichiers, calcul, tests automatiques</span> <a href="https://github.com/souilah-MOHA/outils-quotidiens" data-en="Proof: everyday tools">Preuve : outils quotidiens</a></dd></div><div><dt data-en="CAD">CAO</dt><dd><span data-en="SolidWorks, STEP, dimensioned drawings">SolidWorks, STEP, dessins cotés</span> <a href="https://github.com/souilah-MOHA/pieces-mecaniques" data-en="Proof: mechanical parts">Preuve : pièces mécaniques</a></dd></div><div><dt data-en="Systems engineering">Ingénierie système</dt><dd><span data-en="SysML: requirements, blocks, flows">SysML : exigences, blocs, flux</span> <a href="https://github.com/souilah-MOHA/sysml-studio" data-en="Proof: SysML Studio">Preuve : SysML Studio</a></dd></div></dl></div>
   <div><h2 data-en="Background">Parcours</h2><ul class="par">
     <li><b data-en="Engineering preparatory classes (TSI), 2nd year">Classes préparatoires TSI, 2e année</b><span>Oujda</span></li>
     <li><b data-en="Baccalaureate in Electrical Science and Technology">Baccalauréat Sciences et Technologies Électriques</b><span data-en="2025, highest honours">2025, mention Très bien</span></li>
